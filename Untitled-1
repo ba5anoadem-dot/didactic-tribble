@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BA5ANO AUTO LIKE</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#6d28d9);
+    padding:20px;
+}
+
+.panel{
+    width:550px;
+    padding:40px;
+    background:#111827;
+    border:3px solid #8b5cf6;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 0 25px #8b5cf6,
+               0 0 60px rgba(139,92,246,.5);
+}
+
+.language{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+.language button{
+    width:auto;
+    padding:10px 25px;
+    border:1px solid #8b5cf6;
+    border-radius:10px;
+    background:#1f2937;
+    color:white;
+    cursor:pointer;
+}
+
+.language button.active{
+    background:#8b5cf6;
+}
+
+h1{
+    color:white;
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#a5b4fc;
+    margin-bottom:30px;
+    font-size:18px;
+}
+
+label{
+    display:block;
+    text-align:left;
+    color:white;
+    font-weight:bold;
+    margin:12px 0 8px;
+}
+
+input{
+    width:100%;
+    padding:17px;
+    border:0;
+    outline:0;
+    border-radius:12px;
+    background:#1f2937;
+    color:white;
+    font-size:17px;
+    margin-bottom:12px;
+}
+
+input::placeholder{
+    color:#94a3b8;
+}
+
+.send{
+    width:100%;
+    padding:17px;
+    margin-top:10px;
+    border:0;
+    border-radius:12px;
+    background:#8b5cf6;
+    color:white;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.send:hover{
+    background:#7c3aed;
+}
+
+.status{
+    margin-top:25px;
+    padding:18px;
+    border-radius:12px;
+    background:#1f2937;
+    color:#22c55e;
+    font-weight:bold;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+
+    <div class="language">
+        <button id="en" class="active" onclick="language('en')">EN</button>
+        <button id="ar" onclick="language('ar')">عربي</button>
+    </div>
+
+    <h1>🔥 BA5ANO AUTO LIKE 🔥</h1>
+
+    <div class="subtitle" id="subtitle">
+        Free Fire Panel
+    </div>
+
+    <label id="uidLabel">ENTER UID</label>
+
+    <input
+        id="uid"
+        type="text"
+        placeholder="ENTER UID"
+    >
+
+    <label id="codeLabel">ENTER LIKE CODE</label>
+
+    <input
+        id="code"
+        type="text"
+        placeholder="XXXX-XXXX-XXXX"
+    >
+
+    <button class="send" id="send" onclick="sendLike()">
+        SEND LIKE
+    </button>
+
+    <div class="status" id="status">
+        Ready...
+    </div>
+
+</div>
+
+<script>
+
+/* =========================
+   VALID CODES
+========================= */
+
+const validCodes = [
+
+    "BA5A-7F3C-91KD",
+    "XQRT-4M8P-H2LS",
+    "FDSF-82KA-PL7Q",
+    "HDSG-45FG-KD92",
+    "QWEX-19RT-ZX84",
+    "LKSD-73HF-MN26",
+    "ASDF-58QW-PL91",
+    "ZKFD-64TR-HG38",
+    "MNBC-27PL-QW84",
+    "RTYU-63LK-FD29",
+    "GHJK-48ZX-CV71",
+    "POIU-95AS-DF36"
+];
+
+
+/* =========================
+   LANGUAGE
+========================= */
+
+let lang = "en";
+
+function language(selected){
+
+    lang = selected;
+
+    if(selected === "ar"){
+
+        document.documentElement.dir = "rtl";
+        document.documentElement.lang = "ar";
+
+        document.getElementById("subtitle").innerText =
+            "لوحة Free Fire";
+
+        document.getElementById("uidLabel").innerText =
+            "أدخل UID";
+
+        document.getElementById("codeLabel").innerText =
+            "أدخل كود اللايك";
+
+        document.getElementById("uid").placeholder =
+            "أدخل UID";
+
+        document.getElementById("code").placeholder =
+            "XXXX-XXXX-XXXX";
+
+        document.getElementById("send").innerText =
+            "إرسال اللايك";
+
+        document.getElementById("status").innerText =
+            "جاهز...";
+
+        document.getElementById("ar").classList.add("active");
+        document.getElementById("en").classList.remove("active");
+
+    }else{
+
+        document.documentElement.dir = "ltr";
+        document.documentElement.lang = "en";
+
+        document.getElementById("subtitle").innerText =
+            "Free Fire Panel";
+
+        document.getElementById("uidLabel").innerText =
+            "ENTER UID";
+
+        document.getElementById("codeLabel").innerText =
+            "ENTER LIKE CODE";
+
+        document.getElementById("uid").placeholder =
+            "ENTER UID";
+
+        document.getElementById("code").placeholder =
+            "XXXX-XXXX-XXXX";
+
+        document.getElementById("send").innerText =
+            "SEND LIKE";
+
+        document.getElementById("status").innerText =
+            "Ready...";
+
+        document.getElementById("en").classList.add("active");
+        document.getElementById("ar").classList.remove("active");
+    }
+}
+
+
+/* =========================
+   SEND
+========================= */
+
+function sendLike(){
+
+    const uid =
+        document.getElementById("uid").value.trim();
+
+    const code =
+        document.getElementById("code").value.trim().toUpperCase();
+
+    const status =
+        document.getElementById("status");
+
+
+    /* EMPTY */
+
+    if(uid === "" || code === ""){
+
+        status.style.color = "#ef4444";
+
+        status.innerText =
+            lang === "ar"
+            ? "❌ لازم تدخل UID + Code"
+            : "❌ PLEASE ENTER UID + CODE";
+
+        return;
+    }
+
+
+    /* INVALID CODE */
+
+    if(!validCodes.includes(code)){
+
+        status.style.color = "#ef4444";
+
+        status.innerText =
+            lang === "ar"
+            ? "❌ ERROR — الكود غير صحيح"
+            : "❌ ERROR — INVALID CODE";
+
+        return;
+    }
+
+
+    /* VALID CODE */
+
+    const likes =
+        Math.floor(Math.random() * 981) + 220;
+
+    status.style.color = "#22c55e";
+
+    if(lang === "ar"){
+
+        status.innerHTML =
+            "✅ تم قبول الكود<br><br>" +
+            "UID: " + uid +
+            "<br>" +
+            "❤️ Result: +" + likes;
+
+    }else{
+
+        status.innerHTML =
+            "✅ CODE ACCEPTED<br><br>" +
+            "UID: " + uid +
+            "<br>" +
+            "❤️ Result: +" + likes;
+    }
+}
+
+</script>
+
+</body>
+</html>
